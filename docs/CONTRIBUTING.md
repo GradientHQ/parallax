@@ -50,7 +50,21 @@ Work on your feature in this branch.
 
 ### Installation
 
-Refer to [Installation](../README.md#installation).
+Follow the [source installation guide](user_guide/install.md#from-source) to install the
+development extras for your platform. For example, on Apple silicon:
+
+```sh
+./install.sh --extras mac,dev
+source .venv/bin/activate
+parallax serve --help
+command -v vllm-rs
+```
+
+The source installer builds the Rust HTTP frontend after installing the Python
+package. A working `parallax` command alone does not mean the build is finished:
+`command -v vllm-rs` should resolve to `.venv/bin/vllm-rs`. Once the installer
+finishes, use the [standalone server example](user_guide/quick_start.md#skipping-scheduler)
+to check that the server can answer a chat request.
 
 ### Code Formatting with pre-commit
 
